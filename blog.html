@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - BATIMOGROUP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FF6B35',
+                        'secondary': '#FF8C42',
+                        'dark': '#0a0a0a',
+                        'dark-light': '#1a1a1a',
+                        'dark-medium': '#2a2a2a',
+                        'text-light': '#f5f5f5',
+                        'text-gray': '#a0a0a0',
+                        'accent': '#FFD700'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(45deg, #FF6B35, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF6B35, #FFD700);
+            transition: left 0.3s ease;
+        }
+        .nav-link:hover::before {
+            left: 0;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark-light/90 backdrop-blur-md border-b border-gray-800 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-3xl font-bold text-gradient">BATIMOGROUP</a>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Home</a>
+                        <a href="about.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">About</a>
+                        <a href="index.html#services" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Services</a>
+                        <a href="projects.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Projects</a>
+                        <a href="gallery.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Gallery</a>
+                        <a href="team.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Team</a>
+                        <a href="blog.html" class="nav-link text-primary px-3 py-2">Blog</a>
+                        <a href="index.html#contact" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Contact</a>
+                    </div>
+                </div>
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gradient">Our Blog</h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                Stay updated with the latest construction trends, tips, and company news
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Categories -->
+    <section class="py-8 bg-dark-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="bg-primary text-white px-6 py-2 rounded-lg font-semibold transition duration-300">All Posts</button>
+                <button class="bg-dark text-gray-400 hover:text-white px-6 py-2 rounded-lg font-semibold transition duration-300">Construction Tips</button>
+                <button class="bg-dark text-gray-400 hover:text-white px-6 py-2 rounded-lg font-semibold transition duration-300">Industry News</button>
+                <button class="bg-dark text-gray-400 hover:text-white px-6 py-2 rounded-lg font-semibold transition duration-300">Company Updates</button>
+                <button class="bg-dark text-gray-400 hover:text-white px-6 py-2 rounded-lg font-semibold transition duration-300">Sustainability</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Blog Post -->
+    <section class="py-16 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card-hover bg-dark-light rounded-xl overflow-hidden mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Featured Post" class="w-full h-64 lg:h-full object-cover">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">Featured</span>
+                            <span class="text-gray-400">April 15, 2024</span>
+                        </div>
+                        <h2 class="text-3xl font-bold mb-4">The Future of Construction in Cameroon</h2>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Explore how modern construction techniques, sustainable materials, and smart building technology 
+                            are revolutionizing the construction industry in Cameroon. Learn about the latest trends and 
+                            innovations that are shaping the future of building in our country.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Author" class="w-10 h-10 rounded-full">
+                                <div>
+                                    <p class="font-semibold">John Mballa</p>
+                                    <p class="text-sm text-gray-400">Project Manager</p>
+                                </div>
+                            </div>
+                            <button class="bg-primary hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition duration-300">
+                                Read More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts Grid -->
+    <section class="py-16 bg-dark-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <div class="card-hover bg-dark rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-secondary text-white px-2 py-1 rounded text-xs font-semibold">Construction Tips</span>
+                            <span class="text-gray-400 text-sm">April 5, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">10 Essential Construction Safety Tips</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Learn the most important safety measures every construction worker should follow to prevent 
+                            accidents and ensure a safe working environment.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                     alt="Author" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-400">Sarah Ngu</span>
+                            </div>
+                            <button class="text-primary hover:text-orange-600 text-sm font-semibold">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="card-hover bg-dark rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-accent text-dark px-2 py-1 rounded text-xs font-semibold">Industry News</span>
+                            <span class="text-gray-400 text-sm">March 28, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Sustainable Building Materials in Cameroon</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Discover eco-friendly construction materials available in Cameroon and how they contribute 
+                            to sustainable development and environmental protection.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                     alt="Author" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-400">Pierre Mbeng</span>
+                            </div>
+                            <button class="text-primary hover:text-orange-600 text-sm font-semibold">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="card-hover bg-dark rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-gray-600 text-white px-2 py-1 rounded text-xs font-semibold">Company Updates</span>
+                            <span class="text-gray-400 text-sm">March 20, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">BATIMOGROUP Expands to Douala</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Exciting news! We're opening a new office in Douala to better serve our clients in the 
+                            economic capital of Cameroon.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                     alt="Author" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-400">Marie Tchoumi</span>
+                            </div>
+                            <button class="text-primary hover:text-orange-600 text-sm font-semibold">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="card-hover bg-dark rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">Sustainability</span>
+                            <span class="text-gray-400 text-sm">March 15, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Green Building Certification in Cameroon</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Learn about green building standards and certification processes available in Cameroon 
+                            for sustainable construction projects.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                     alt="Author" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-400">David Fon</span>
+                            </div>
+                            <button class="text-primary hover:text-orange-600 text-sm font-semibold">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 5 -->
+                <div class="card-hover bg-dark rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-secondary text-white px-2 py-1 rounded text-xs font-semibold">Construction Tips</span>
+                            <span class="text-gray-400 text-sm">March 10, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Cost-Effective Home Renovation Ideas</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Transform your home without breaking the bank. Discover budget-friendly renovation ideas 
+                            that can significantly improve your living space.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                     alt="Author" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-400">Grace Mballa</span>
+                            </div>
+                            <button class="text-primary hover:text-orange-600 text-sm font-semibold">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 6 -->
+                <div class="card-hover bg-dark rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-accent text-dark px-2 py-1 rounded text-xs font-semibold">Industry News</span>
+                            <span class="text-gray-400 text-sm">March 5, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Construction Technology Trends 2024</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Stay ahead of the curve with the latest construction technology trends that are shaping 
+                            the industry in 2024 and beyond.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                     alt="Author" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-400">Paul Ngu</span>
+                            </div>
+                            <button class="text-primary hover:text-orange-600 text-sm font-semibold">Read More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="py-16 bg-dark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6 text-gradient">Stay Updated</h2>
+            <p class="text-xl text-gray-400 mb-8">
+                Subscribe to our newsletter for the latest construction tips, industry news, and company updates
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" 
+                       class="flex-1 bg-dark-light border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary">
+                <button class="bg-primary hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-light py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gradient">BATIMOGROUP</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Building the future with innovative construction solutions across Cameroon.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition duration-300">Construction</a></li>
+                        <li><a href="#" class="hover:text-primary transition duration-300">Planning & Design</a></li>
+                        <li><a href="#" class="hover:text-primary transition duration-300">Renovation</a></li>
+                        <li><a href="#" class="hover:text-primary transition duration-300">Consulting</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="about.html" class="hover:text-primary transition duration-300">About Us</a></li>
+                        <li><a href="team.html" class="hover:text-primary transition duration-300">Our Team</a></li>
+                        <li><a href="blog.html" class="hover:text-primary transition duration-300">Blog</a></li>
+                        <li><a href="index.html#contact" class="hover:text-primary transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Contact Info</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p>📍 Bafoussam, West Region</p>
+                        <p>📞 +237 6XX XXX XXX</p>
+                        <p>✉️ info@batimogroup.cm</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 BATIMOGROUP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Blog filter functionality
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('button').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-dark', 'text-gray-400');
+                });
+                
+                // Add active class to clicked button
+                this.classList.remove('bg-dark', 'text-gray-400');
+                this.classList.add('bg-primary', 'text-white');
+            });
+        });
+
+        // Newsletter subscription
+        document.querySelector('button').addEventListener('click', function() {
+            const email = document.querySelector('input[type="email"]').value;
+            if (email) {
+                alert('Thank you for subscribing to our newsletter!');
+                document.querySelector('input[type="email"]').value = '';
+            }
+        });
+    </script>
+</body>
+</html>

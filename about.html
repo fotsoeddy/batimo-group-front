@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - BATIMOGROUP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FF6B35',
+                        'secondary': '#FF8C42',
+                        'dark': '#0a0a0a',
+                        'dark-light': '#1a1a1a',
+                        'dark-medium': '#2a2a2a',
+                        'text-light': '#f5f5f5',
+                        'text-gray': '#a0a0a0',
+                        'accent': '#FFD700'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(45deg, #FF6B35, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF6B35, #FFD700);
+            transition: left 0.3s ease;
+        }
+        .nav-link:hover::before {
+            left: 0;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark-light/90 backdrop-blur-md border-b border-gray-800 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-3xl font-bold text-gradient">BATIMOGROUP</a>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Home</a>
+                        <a href="about.html" class="nav-link text-primary px-3 py-2">About</a>
+                        <a href="index.html#services" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Services</a>
+                        <a href="projects.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Projects</a>
+                        <a href="gallery.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Gallery</a>
+                        <a href="team.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Team</a>
+                        <a href="blog.html" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Blog</a>
+                        <a href="index.html#contact" class="nav-link text-white hover:text-primary transition duration-300 px-3 py-2">Contact</a>
+                    </div>
+                </div>
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gradient">About BATIMOGROUP</h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                Building Cameroon's future through innovation, quality, and excellence in construction
+            </p>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-16 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8 text-gradient">Our Story</h2>
+                    <div class="space-y-6">
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            Founded in 1999 in Bafoussam, BATIMOGROUP began as a small local construction company with a big dream: 
+                            to transform Cameroon's construction landscape through innovation, quality, and integrity.
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            What started as a modest operation with just a handful of workers has grown into one of Cameroon's 
+                            most trusted construction companies, with over 500 completed projects and a team of 50+ professionals.
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            Today, we're proud to be at the forefront of sustainable construction practices, incorporating 
+                            modern technology and eco-friendly materials to build structures that stand the test of time.
+                        </p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Construction site" class="rounded-xl shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-lg border border-white/20">
+                            <h4 class="text-xl font-semibold mb-2">25+ Years of Excellence</h4>
+                            <p class="text-gray-300">Delivering quality construction projects across Cameroon</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-16 bg-dark-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6 text-gradient">Mission & Vision</h2>
+                <p class="text-xl text-gray-400">Our guiding principles that drive everything we do</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Mission -->
+                <div class="card-hover bg-dark p-8 rounded-xl">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 text-primary">Our Mission</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        To transform dreams into reality through innovative construction solutions, exceptional craftsmanship, 
+                        and unwavering commitment to quality. We believe every project is an opportunity to build something 
+                        extraordinary that contributes to Cameroon's development and prosperity.
+                    </p>
+                </div>
+                
+                <!-- Vision -->
+                <div class="card-hover bg-dark p-8 rounded-xl">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 text-primary">Our Vision</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        To be the most trusted construction partner in Cameroon and beyond, known for our integrity, innovation, 
+                        and ability to deliver projects that exceed expectations while contributing to sustainable development 
+                        and environmental protection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="py-16 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6 text-gradient">Our Core Values</h2>
+                <p class="text-xl text-gray-400">The principles that guide our work and relationships</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Quality -->
+                <div class="text-center card-hover bg-dark-light p-8 rounded-xl">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Quality</h3>
+                    <p class="text-gray-400">We never compromise on quality, using only the finest materials and latest techniques to ensure every project meets the highest standards.</p>
+                </div>
+                
+                <!-- Innovation -->
+                <div class="text-center card-hover bg-dark-light p-8 rounded-xl">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Innovation</h3>
+                    <p class="text-gray-400">Embracing cutting-edge technology and sustainable building practices to deliver modern, efficient, and environmentally responsible solutions.</p>
+                </div>
+                
+                <!-- Integrity -->
+                <div class="text-center card-hover bg-dark-light p-8 rounded-xl">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Integrity</h3>
+                    <p class="text-gray-400">Building trust through transparency, honesty, and reliable project delivery. We do what we say and say what we do.</p>
+                </div>
+                
+                <!-- Excellence -->
+                <div class="text-center card-hover bg-dark-light p-8 rounded-xl">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Excellence</h3>
+                    <p class="text-gray-400">Striving for excellence in every project, from initial planning to final delivery, ensuring client satisfaction and lasting value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Statistics -->
+    <section class="py-16 bg-dark-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6 text-gradient">Our Achievements</h2>
+                <p class="text-xl text-gray-400">Numbers that speak to our success and growth</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-2">500+</div>
+                    <p class="text-gray-400 text-lg">Projects Completed</p>
+                    <p class="text-gray-500 text-sm mt-2">Across Cameroon</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-2">25+</div>
+                    <p class="text-gray-400 text-lg">Years Experience</p>
+                    <p class="text-gray-500 text-sm mt-2">In construction</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-2">1000+</div>
+                    <p class="text-gray-400 text-lg">Happy Clients</p>
+                    <p class="text-gray-500 text-sm mt-2">Satisfied customers</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-primary mb-2">50+</div>
+                    <p class="text-gray-400 text-lg">Team Members</p>
+                    <p class="text-gray-500 text-sm mt-2">Professional staff</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Awards -->
+    <section class="py-16 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6 text-gradient">Certifications & Awards</h2>
+                <p class="text-xl text-gray-400">Recognition for our commitment to excellence</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-dark-light p-8 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">ISO 9001:2015</h3>
+                    <p class="text-gray-400">Quality Management System Certification</p>
+                </div>
+                
+                <div class="card-hover bg-dark-light p-8 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Best Construction Company</h3>
+                    <p class="text-gray-400">Cameroon Business Awards 2023</p>
+                </div>
+                
+                <div class="card-hover bg-dark-light p-8 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Green Building Certified</h3>
+                    <p class="text-gray-400">Sustainable Construction Practices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-dark-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6 text-gradient">Ready to Build Together?</h2>
+            <p class="text-xl text-gray-400 mb-8">
+                Let's discuss your next construction project and see how BATIMOGROUP can bring your vision to life.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="bg-primary hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    Get a Quote
+                </a>
+                <a href="projects.html" class="bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-light py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gradient">BATIMOGROUP</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Building the future with innovative construction solutions across Cameroon.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition duration-300">Construction</a></li>
+                        <li><a href="#" class="hover:text-primary transition duration-300">Planning & Design</a></li>
+                        <li><a href="#" class="hover:text-primary transition duration-300">Renovation</a></li>
+                        <li><a href="#" class="hover:text-primary transition duration-300">Consulting</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="about.html" class="hover:text-primary transition duration-300">About Us</a></li>
+                        <li><a href="team.html" class="hover:text-primary transition duration-300">Our Team</a></li>
+                        <li><a href="blog.html" class="hover:text-primary transition duration-300">Blog</a></li>
+                        <li><a href="index.html#contact" class="hover:text-primary transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Contact Info</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p>📍 Bafoussam, West Region</p>
+                        <p>📞 +237 6XX XXX XXX</p>
+                        <p>✉️ info@batimogroup.cm</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 BATIMOGROUP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    anime({
+                        targets: entry.target.querySelectorAll('.card-hover'),
+                        opacity: [0, 1],
+                        translateY: [50, 0],
+                        duration: 800,
+                        delay: anime.stagger(100),
+                        easing: 'easeOutExpo'
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
